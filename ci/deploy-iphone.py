@@ -54,7 +54,9 @@ def main():
             continue
         if not args.device and hardware.get("marketingName") != "iPhone 16 Plus":
             continue
-        if connection.get("state", connection.get("tunnelState")) != "connected":
+        connected = connection.get("state", connection.get("tunnelState")) == "connected"
+        paired_wireless = connection.get("transportType") == "localNetwork" and connection.get("pairingState") == "paired"
+        if not (connected or paired_wireless):
             continue
         candidates.append((connection.get("transportType") == "wired", device, hardware))
     if not candidates:

@@ -69,3 +69,13 @@ Remove or choose a fresh `native/TestResults/PantryUITests.xcresult` before repe
 Device / iOS / Xcode / signed bundle ID / team: **not tested**.
 
 For each feature above record: test account or device-only scope, synthetic fixture name, expected and observed behavior, pass/fail, and relevant screenshot/error. Use the exact steps in [INSTALL-ON-IPHONE.md](INSTALL-ON-IPHONE.md). Preserve source backups and pending queues while investigating failures.
+
+## Local iPhone deployment, November 26, 2026
+
+The Stocked branding and deployment changes were built with local Xcode 27.2 and the owner's existing Apple Developer team. The existing `dev.jacksonwilson.pantry` bundle identifier and configurable App Group remain intact. Automatic App Group provisioning was repaired for the phone and widget. Signed phone, widget and embedded Watch compilation passed, followed by in-place installation on the owner's iPhone 16 Plus running iOS 27.2.1. The launched process remained running after five seconds, and a device screenshot confirmed the Stocked home interface.
+
+Six configuration tests and all 35 core tests passed locally. The original supplied PNG is retained under `Branding/Originals`. The derived AppIcon is an opaque 1024-square image using a square crop of the original background around the complete refrigerator. The compiled icon and Home Screen identity were inspected. The supplied MP4 is bundled byte-for-byte and its measured duration is 3.042 seconds. The native launch screen uses its first frame. Opening playback was observed on the phone. A guard now avoids publishing Watch snapshots until the companion app is installed.
+
+Exact transition timing, background-return playback behavior and the playback-failure fallback remain pending physical acceptance. Screen recording was rejected by this phone as an unsupported capability. Concurrent deployments of other apps interrupted several foreground captures. Barcode camera acceptance, inventory/shopping workflows, persistence, interactive widgets and paired Watch delivery remain pending owner acceptance. The paired Watch reported Developer Mode disabled during inspection. Live Firebase/Google sign-in remains unconfigured in this device-only installation.
+
+`../ci/deploy-iphone.py` validates, signs and installs future application changes in place. It prefers a paired wireless iPhone when available, falls back to USB, prevents overlapping Stocked deployments and skips documentation-only changes when given the pre-change revision through `--since`. Team/account settings and profiles stay local.
