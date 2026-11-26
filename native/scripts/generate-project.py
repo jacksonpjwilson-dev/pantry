@@ -28,6 +28,10 @@ for folder in ['Pantry','PantryCore','PantryWidgets','PantryWatch','Shared','Pan
         elif folder=='PantryWidgets': widgetbuild.append(build)
         elif p.suffix=='.js': resources.append(build)
         else: appbuild.append(build)
+for path, kind in [('Pantry/Assets.xcassets','folder.assetcatalog'), ('Pantry/Resources/Stocked-opening.mp4','file'), ('Pantry/Resources/LaunchScreen.storyboard','file.storyboard')]:
+    ref = obj(path, '{isa = PBXFileReference; lastKnownFileType = '+kind+'; path = '+quote(path)+'; sourceTree = "<group>";}')
+    files.append(ref)
+    resources.append(obj('build'+path, '{isa = PBXBuildFile; fileRef = '+ref+';}'))
 plist = root/'Pantry'/'GoogleService-Info.plist'
 if plist.exists():
     ref = obj('firebaseplist','{isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Pantry/GoogleService-Info.plist"; sourceTree = "<group>";}');files.append(ref)
@@ -72,7 +76,7 @@ def configlist(name,extra):
         configs.append(obj(name+mode,'{isa = XCBuildConfiguration; baseConfigurationReference = '+configref+'; buildSettings = '+settings(values)+'; name = '+mode+';}'))
     return obj(name+'configlist','{isa = XCConfigurationList; buildConfigurations = '+arr(configs)+'; defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;}')
 projectconfig=configlist('project',{})
-appconfig=configlist('app',{'PRODUCT_NAME':'$(TARGET_NAME)','PRODUCT_BUNDLE_IDENTIFIER':'$(PANTRY_BUNDLE_ID)','INFOPLIST_FILE':'Configuration/App-Info.plist','CODE_SIGN_ENTITLEMENTS':'Configuration/Pantry.entitlements','CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]':'Configuration/Simulator.entitlements','GENERATE_INFOPLIST_FILE':'NO'})
+appconfig=configlist('app',{'ASSETCATALOG_COMPILER_APPICON_NAME':'AppIcon','PRODUCT_NAME':'$(TARGET_NAME)','PRODUCT_BUNDLE_IDENTIFIER':'$(PANTRY_BUNDLE_ID)','INFOPLIST_FILE':'Configuration/App-Info.plist','CODE_SIGN_ENTITLEMENTS':'Configuration/Pantry.entitlements','CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]':'Configuration/Simulator.entitlements','GENERATE_INFOPLIST_FILE':'NO'})
 widgetconfig=configlist('widget',{'PRODUCT_NAME':'$(TARGET_NAME)','PRODUCT_BUNDLE_IDENTIFIER':'$(PANTRY_BUNDLE_ID).widgets','INFOPLIST_FILE':'Configuration/Widget-Info.plist','CODE_SIGN_ENTITLEMENTS':'Configuration/Pantry.entitlements','CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]':'Configuration/Simulator.entitlements','APPLICATION_EXTENSION_API_ONLY':'YES','SKIP_INSTALL':'YES','GENERATE_INFOPLIST_FILE':'NO'})
 watchconfig=configlist('watch',{'PRODUCT_NAME':'$(TARGET_NAME)','PRODUCT_BUNDLE_IDENTIFIER':'$(PANTRY_BUNDLE_ID).watchkitapp','INFOPLIST_FILE':'Configuration/Watch-Info.plist','SDKROOT':'watchos','SUPPORTED_PLATFORMS':'watchos watchsimulator','WATCHOS_DEPLOYMENT_TARGET':'10.0','TARGETED_DEVICE_FAMILY':'4','SKIP_INSTALL':'YES','GENERATE_INFOPLIST_FILE':'NO'})
 obj('watch','{isa = PBXNativeTarget; buildConfigurationList = '+watchconfig+'; buildPhases = '+arr([watchsource,watchframework,watchresource])+'; dependencies = (); name = PantryWatch; productName = PantryWatch; productReference = '+watchProduct+'; productType = "com.apple.product-type.application";}')

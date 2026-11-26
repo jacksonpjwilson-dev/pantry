@@ -6,7 +6,7 @@ import Foundation
     weak var store: PantryStore?
     override init() { super.init(); if WCSession.isSupported() { WCSession.default.delegate = self; WCSession.default.activate() } }
     func publish(state: DeviceState) {
-        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isPaired else { return }
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isPaired, WCSession.default.isWatchAppInstalled else { return }
         let shopping = state.shopping.filter { !$0.purchased }.map { ["id": $0.id, "name": $0.name] }
         let low = state.items.filter { $0.status != "ok" }.map { ["id": $0.id, "name": $0.name, "qty": NSDecimalNumber(decimal: $0.qty).stringValue, "unit": $0.unit] }
         do { try WCSession.default.updateApplicationContext(["account": store?.notificationScope ?? "", "shopping": shopping, "low": low, "count": state.items.count, "updated": Date().timeIntervalSince1970]) }

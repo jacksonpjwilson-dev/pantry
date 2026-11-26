@@ -40,7 +40,7 @@ struct RootView: View {
         }
         .task { store.start(context: context); await store.applyWidgetCommands() }
         .onChange(of: phase) { _, value in if value == .active { Task { await store.applyWidgetCommands(); await store.syncLogbook() } } }
-        .alert("Pantry needs attention", isPresented: Binding(get: { store.error != nil }, set: { if !$0 { store.error = nil } })) { Button("OK") { store.error = nil } } message: { Text(store.error ?? "") }
+        .alert("Stocked needs attention", isPresented: Binding(get: { store.error != nil }, set: { if !$0 { store.error = nil } })) { Button("OK") { store.error = nil } } message: { Text(store.error ?? "") }
     }
 }
 struct Dashboard: View {
@@ -68,7 +68,7 @@ struct Dashboard: View {
                     }.buttonStyle(.plain)
                 }
             }.padding()
-        }.background(Color(.systemGroupedBackground)).navigationTitle("Pantry")
+        }.background(Color(.systemGroupedBackground)).navigationTitle("Stocked")
         .refreshable { await store.syncLogbook() }
         .navigationDestination(isPresented: Binding(get: { store.requestedPage != nil }, set: { if !$0 { store.requestedPage = nil } })) { HistoryView(reason: store.requestedPage == "recent" ? "eaten" : nil) }
         .toolbar { Button("Customize", systemImage: "slider.horizontal.3") { customize = true } }
